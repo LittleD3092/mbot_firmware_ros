@@ -21,9 +21,9 @@ void mbot_calculate_odometry(float vx, float vy, float wz, float dt, float* x, f
 /**
  * @brief Calculate odometry based on velocities and gyro readings
  * 
- * Heading comes from the gyro, minus its bias, which is learned while the wheels
- * say the robot is still (heading is held then). Leave the robot still for ~2 s
- * after power-up so the bias estimate settles before driving.
+ * Heading comes from the gyro, minus its bias, which is learned once the wheels
+ * have said the robot is still for 0.5 s. Leave the robot still for ~2 s after
+ * power-up so the bias estimate settles before driving.
  *
  * @param vx Forward velocity in m/s
  * @param vy Lateral velocity in m/s (always 0 for diff drive)
